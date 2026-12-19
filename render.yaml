@@ -1,0 +1,44 @@
+# Render Blueprint for Riefter — https://render.com/docs/blueprint-spec
+#
+# Static single-page storefront. When this repo is imported into Render,
+# Render reads this file to configure the site, build command and SPA routing.
+#
+# After the first deploy, if the live URL is not https://riefter.onrender.com,
+# update the URL in:
+#   - render.yaml (VITE_SITE_URL below)
+#   - index.html (canonical + JSON-LD url)
+#   - public/robots.txt
+#   - public/sitemap.xml
+
+services:
+  - type: web
+    name: riefter
+    runtime: static
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_SITE_URL
+        value: https://riefter.onrender.com
+      - key: NODE_VERSION
+        value: 22.12.0
+    headers:
+      # Fingerprinted build assets never change — cache them for a year.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      # Runtime config is edited without a rebuild — always revalidate it.
+      - path: /config.js
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      # Serve index.html for every client-side route (React Router deep links).
+      - type: rewrite
+        source: /*
+        destination: /index.html
