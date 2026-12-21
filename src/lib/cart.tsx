@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { PRODUCTS, getProduct, type Product } from '../data/products';
+import { getProduct, type Accent } from '../data/products';
+import { getReadyMade } from '../data/ready-made';
 
 const STORAGE_KEY = 'riefter-bag-v1';
 const MAX_QTY = 9;
@@ -9,8 +10,23 @@ export interface StoredCartItem {
   quantity: number;
 }
 
-export interface CartLine {
-  product: Product;
+export type CartItemKind = 'build' | 'ready-made';
+
+/** The display fields shared by fixed-scope builds and ready-made products. */
+export interface CartItem {
+  id: string;
+  kind: CartItemKind;
+  name: string;
+  categoryLabel: string;
+  price: number;
+  pricePrefix: 'From' | '';
+  priceSuffix: string;
+  timeline: string;
+  accent: Accent;
+  href: string;
+}
+
+export interface CartLine extends CartItem {
   quantity: number;
 }
 
@@ -35,6 +51,43 @@ function clampQuantity(value: number): number {
   return Math.min(MAX_QTY, Math.max(1, Math.round(value)));
 }
 
+/** Resolve an id from either catalogue into the fields the bag needs. */
+export function resolveCartItem(id: string): CartItem | null {
+  const build = getProduct(id);
+  if (build) {
+    return {
+      id: build.id,
+      kind: 'build',
+      name: build.name,
+      categoryLabel: build.categoryLabel,
+      price: build.price,
+      pricePrefix: build.pricePrefix,
+      priceSuffix: build.priceSuffix,
+      timeline: build.timeline,
+      accent: build.accent,
+      href: `/store/${build.id}`,
+    };
+  }
+
+  const ready = getReadyMade(id);
+  if (ready) {
+    return {
+      id: ready.id,
+      kind: 'ready-made',
+      name: ready.name,
+      categoryLabel: ready.categoryLabel,
+      price: ready.price,
+      pricePrefix: '',
+      priceSuffix: '',
+      timeline: ready.shipping,
+      accent: ready.accent,
+      href: `/ready-made/${ready.id}`,
+    };
+  }
+
+  return null;
+}
+
 function readStoredCart(): StoredCartItem[] {
   if (typeof window === 'undefined') return [];
 
@@ -51,7 +104,7 @@ function readStoredCart(): StoredCartItem[] {
           entry !== null &&
           typeof (entry as StoredCartItem).productId === 'string' &&
           typeof (entry as StoredCartItem).quantity === 'number' &&
-          Boolean(getProduct((entry as StoredCartItem).productId)),
+          Boolean(resolveCartItem((entry as StoredCartItem).productId)),
       )
       .map((entry) => ({
         productId: entry.productId,
@@ -90,8 +143,8 @@ export function useCartState(hydrate = true): CartContextValue {
     () =>
       stored
         .map((item) => {
-          const product = getProduct(item.productId);
-          return product ? { product, quantity: item.quantity } : null;
+          const resolved = resolveCartItem(item.productId);
+          return resolved ? { ...resolved, quantity: item.quantity } : null;
         })
         .filter((line): line is CartLine => line !== null),
     [stored],
@@ -99,11 +152,11 @@ export function useCartState(hydrate = true): CartContextValue {
 
   const value = useMemo<CartContextValue>(() => {
     const oneTimeTotal = lines.reduce(
-      (total, line) => total + (line.product.priceSuffix === '/mo' ? 0 : line.product.price * line.quantity),
+      (total, line) => total + (line.priceSuffix === '/mo' ? 0 : line.price * line.quantity),
       0,
     );
     const monthlyTotal = lines.reduce(
-      (total, line) => total + (line.product.priceSuffix === '/mo' ? line.product.price * line.quantity : 0),
+      (total, line) => total + (line.priceSuffix === '/mo' ? line.price * line.quantity : 0),
       0,
     );
 
@@ -114,7 +167,7 @@ export function useCartState(hydrate = true): CartContextValue {
       monthlyTotal,
       isOpen,
       addItem: (productId, quantity = 1) => {
-        if (!PRODUCTS.some((product) => product.id === productId)) return;
+        if (!resolveCartItem(productId)) return;
         setStored((current) => {
           const existing = current.find((item) => item.productId === productId);
           if (existing) {

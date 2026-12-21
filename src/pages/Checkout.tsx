@@ -139,24 +139,24 @@ export function Checkout() {
               </div>
 
               <ul className="order-lines">
-                {lines.map(({ product, quantity }) => (
-                  <li key={product.id} className="order-line">
+                {lines.map(({ id, name, timeline, price, priceSuffix, accent, href, quantity }) => (
+                  <li key={id} className="order-line">
                     <Link
-                      to={`/store/${product.id}`}
-                      className={`order-thumb accent-${product.accent}`}
-                      aria-label={`View ${product.name}`}
+                      to={href}
+                      className={`order-thumb accent-${accent}`}
+                      aria-label={`View ${name}`}
                     >
-                      <ProductVisual id={product.id} />
+                      <ProductVisual id={id} />
                     </Link>
                     <div className="order-line-copy">
-                      <Link to={`/store/${product.id}`}>{product.name}</Link>
+                      <Link to={href}>{name}</Link>
                       <span>
-                        {product.timeline} · Qty {quantity}
+                        {timeline} · Qty {quantity}
                       </span>
                     </div>
                     <strong>
-                      {formatPrice(product.price * quantity)}
-                      {product.priceSuffix && <em>{product.priceSuffix}</em>}
+                      {formatPrice(price * quantity)}
+                      {priceSuffix && <em>{priceSuffix}</em>}
                     </strong>
                   </li>
                 ))}

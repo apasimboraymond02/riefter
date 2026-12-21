@@ -12,6 +12,7 @@ import './styles/hero.css';
 import './styles/home.css';
 import './styles/cart.css';
 import './styles/store.css';
+import './styles/ready-made.css';
 import './styles/forms.css';
 import './styles/pages.css';
 import './styles/responsive.css';

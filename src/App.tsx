@@ -12,6 +12,8 @@ import { Legal } from './pages/Legal';
 import { NotFound } from './pages/NotFound';
 import { Process } from './pages/Process';
 import { ProductDetail } from './pages/ProductDetail';
+import { ReadyMade } from './pages/ReadyMade';
+import { ReadyMadeDetail } from './pages/ReadyMadeDetail';
 import { Start } from './pages/Start';
 import { Store } from './pages/Store';
 
@@ -31,6 +33,8 @@ export function AppShell({ hydrateCart = true }: { hydrateCart?: boolean }) {
           <Route path="/" element={<Home />} />
           <Route path="/store" element={<Store />} />
           <Route path="/store/:id" element={<ProductDetail />} />
+          <Route path="/ready-made" element={<ReadyMade />} />
+          <Route path="/ready-made/:id" element={<ReadyMadeDetail />} />
           <Route path="/process" element={<Process />} />
           <Route path="/about" element={<About />} />
           <Route path="/start" element={<Start />} />

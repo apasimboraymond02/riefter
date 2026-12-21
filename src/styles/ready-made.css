@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Ready-made catalogue & product profiles
+   ========================================================================== */
+
+.ready-hero {
+  background:
+    radial-gradient(900px 500px at 88% 12%, rgba(255, 90, 54, 0.2), transparent 64%),
+    radial-gradient(700px 400px at 4% 100%, rgba(44, 70, 255, 0.08), transparent 65%),
+    var(--paper);
+}
+
+.ready-hero .store-hero-side p {
+  margin-bottom: 14px;
+}
+
+.ready-hero .store-stamps {
+  margin-top: 22px;
+}
+
+.ready-home-section {
+  border-top: 1px solid var(--line);
+}
+
+/* Card flag ---------------------------------------------------------------- */
+
+.ready-card .product-card-visual {
+  position: relative;
+}
+
+.ready-card-flag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font-size: 0.64rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ready-card .product-card-meta2 {
+  font-size: 0.78rem;
+}
+
+.ready-card .product-card-meta2 .ready-meta-ship {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: inherit;
+  font-weight: inherit;
+}
+
+.ready-card .product-card-meta2 .ready-meta-industry {
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* Money models (catalogue) ------------------------------------------------ */
+
+.money-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.money-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(24px, 2.8vw, 34px);
+  border: 1.5px solid var(--ink);
+  border-radius: 24px;
+  background: var(--cream);
+  box-shadow: 0 2px 0 rgba(19, 18, 15, 0.08);
+}
+
+.money-card > svg {
+  margin-bottom: 16px;
+  color: var(--cobalt);
+}
+
+.money-num {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+}
+
+.money-card h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.35rem, 1.8vw, 1.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.038em;
+}
+
+.money-card p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Shipping promise -------------------------------------------------------- */
+
+.ship-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 76px);
+  padding: clamp(28px, 4.5vw, 58px);
+  border-radius: 28px;
+  background:
+    radial-gradient(560px 340px at 100% 0%, rgba(217, 255, 74, 0.18), transparent 64%),
+    var(--ink);
+  color: var(--paper);
+}
+
+.ship-copy h2 {
+  margin-bottom: 18px;
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.ship-copy h2 em {
+  color: var(--lime);
+}
+
+.ship-copy > p {
+  max-width: 48ch;
+  margin-bottom: 24px;
+  color: rgba(243, 239, 230, 0.74);
+  font-size: 1.02rem;
+  line-height: 1.64;
+}
+
+.ship-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ship-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid rgba(243, 239, 230, 0.24);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ship-badges svg {
+  color: var(--lime);
+}
+
+.ship-steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ship-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(243, 239, 230, 0.16);
+}
+
+.ship-steps > .reveal:last-child .ship-step {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ship-step-num {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--lime);
+}
+
+.ship-step h3 {
+  margin-bottom: 4px;
+  font-size: 1.18rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.ship-step p {
+  color: rgba(243, 239, 230, 0.68);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* Product profile: monetisation ------------------------------------------- */
+
+.ready-money-detail {
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.money-play-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.money-play {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1.5px solid var(--ink);
+  border-radius: 24px;
+  background: var(--cream);
+}
+
+.money-play-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.money-model {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 0.62rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.money-play-num {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-mute);
+}
+
+.money-play h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.3rem, 1.7vw, 1.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.money-play > p {
+  margin-bottom: 22px;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.money-potential {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.money-potential span {
+  color: var(--ink-soft);
+  font-size: 0.62rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.money-potential strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.money-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: clamp(22px, 3vw, 34px);
+  padding: 20px 24px;
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  background: var(--lime);
+}
+
+.money-note svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.money-note p {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Product profile: stack pills -------------------------------------------- */
+
+.ready-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.ready-stack li {
+  padding: 7px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 0.75rem;
+  font-weight: 560;
+  line-height: 1.1;
+}
+
+/* Guarantee strip --------------------------------------------------------- */
+
+.ready-guarantee {
+  padding-top: 0;
+}
+
+.ready-guarantee-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 26px;
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  background: var(--lime);
+}
+
+.ready-guarantee-inner svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.ready-guarantee-inner p {
+  max-width: 84ch;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+/* Closing CTA ------------------------------------------------------------- */
+
+.ready-cta-section {
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(760px 420px at 92% 20%, rgba(217, 255, 74, 0.32), transparent 66%),
+    var(--paper);
+}
+
+.ready-cta-inner {
+  max-width: 780px;
+}
+
+.ready-cta-inner h2 {
+  margin-bottom: 18px;
+  font-size: clamp(2.5rem, 5vw, 4.7rem);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.ready-cta-inner > .reveal > p {
+  max-width: 52ch;
+  margin-bottom: 26px;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.62;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .money-grid,
+  .money-play-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ship-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .ship-steps {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  .money-grid,
+  .money-play-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ship-badges span {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .ready-card-flag {
+    left: 10px;
+    bottom: 10px;
+    padding: 6px 9px;
+    font-size: 0.58rem;
+  }
+
+  .ready-card .product-card-meta2 .ready-meta-dot {
+    display: none;
+  }
+
+  .ready-card .product-card-meta2 .ready-meta-industry {
+    flex-basis: 100%;
+  }
+
+  .money-note,
+  .ready-guarantee-inner {
+    padding: 18px 20px;
+  }
+}

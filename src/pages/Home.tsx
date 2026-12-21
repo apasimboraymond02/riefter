@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { HeroShowcase } from '../components/HeroShowcase';
 import { ProductCard } from '../components/ProductCard';
+import { ReadyMadeCard } from '../components/ReadyMadeCard';
 import { Accordion } from '../components/Accordion';
 import { Reveal } from '../components/Reveal';
 import { CUSTOM_BUILDS, PROCESS_STEPS, SITE_FAQS } from '../data/content';
 import { PRODUCTS } from '../data/products';
+import { READY_MADE } from '../data/ready-made';
 import { useCart } from '../lib/cart';
 import { getConfig } from '../lib/config';
 
@@ -16,6 +18,7 @@ const TICKER_ITEMS = [
   'Mobile apps',
   'Dashboards',
   'Automations',
+  'Ready-made builds',
   'MVPs',
   'Care plans',
 ];
@@ -27,6 +30,7 @@ export function Home() {
   const config = getConfig();
 
   const featured = PRODUCTS.filter((product) => product.featured);
+  const featuredReadyMade = READY_MADE.filter((item) => item.featured).slice(0, 4);
 
   return (
     <>
@@ -177,6 +181,44 @@ export function Home() {
 
           <p className="store-footnote">
             All prices in USD. Final scope and quote are confirmed before any payment — no surprises.
+          </p>
+        </div>
+      </section>
+
+      {/* Ready-made */}
+      <section className="section ready-home-section" id="ready-made">
+        <div className="container">
+          <div className="section-head">
+            <Reveal>
+              <span className="eyebrow">Already built · For sale now</span>
+              <h2>
+                Ready-made.
+                <br />
+                <em>Yours in under 24 hours.</em>
+              </h2>
+            </Reveal>
+            <Reveal delay={100} className="section-head-side">
+              <p>
+                Apps, automation tools, storefronts and industry websites that are already built and
+                tested. We brand them, customise them and ship in under a day — and every listing
+                explains how you can make money with it.
+              </p>
+              <Link to="/ready-made" className="text-link">
+                Browse all ready-made <ArrowRight size={16} strokeWidth={2.3} />
+              </Link>
+            </Reveal>
+          </div>
+
+          <div className="product-grid product-grid-home">
+            {featuredReadyMade.map((item, index) => (
+              <Reveal key={item.id} delay={index * 70}>
+                <ReadyMadeCard item={item} onAdd={(id) => addItem(id)} />
+              </Reveal>
+            ))}
+          </div>
+
+          <p className="store-footnote">
+            One-time price. Customisation and shipping included — delivered in under 24 hours.
           </p>
         </div>
       </section>

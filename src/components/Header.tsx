@@ -6,6 +6,7 @@ import { Logo } from './Logo';
 
 const NAV_LINKS = [
   { to: '/store', label: 'Store' },
+  { to: '/ready-made', label: 'Ready-made' },
   { to: '/process', label: 'Process' },
   { to: '/about', label: 'About' },
 ];
@@ -82,11 +83,11 @@ export function Header() {
           </NavLink>
           {NAV_LINKS.map((link, index) => (
             <NavLink key={link.to} to={link.to} onClick={() => setMenuOpen(false)}>
-              <span>0{index + 2}</span> {link.label}
+              <span>{String(index + 2).padStart(2, '0')}</span> {link.label}
             </NavLink>
           ))}
           <Link to="/start" onClick={() => setMenuOpen(false)}>
-            <span>05</span> Start a project
+            <span>{String(NAV_LINKS.length + 2).padStart(2, '0')}</span> Start a project
           </Link>
         </nav>
         <div className="container mobile-menu-foot">

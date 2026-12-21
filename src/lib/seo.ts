@@ -1,5 +1,6 @@
 import { SITE_FAQS } from '../data/content';
-import { PRODUCTS, getProduct, type Product } from '../data/products';
+import { PRODUCTS, formatPrice, getProduct, type Product } from '../data/products';
+import { READY_MADE, READY_MADE_FAQ, getReadyMade, type ReadyMade } from '../data/ready-made';
 import { getConfig } from './config';
 
 export const SITE_NAME = 'Riefter';
@@ -17,7 +18,18 @@ export const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 export type JsonLdNode = Record<string, unknown>;
 
-type RouteKind = 'home' | 'store' | 'product' | 'process' | 'about' | 'start' | 'checkout' | 'legal' | 'notFound';
+type RouteKind =
+  | 'home'
+  | 'store'
+  | 'product'
+  | 'readyMade'
+  | 'readyMadeItem'
+  | 'process'
+  | 'about'
+  | 'start'
+  | 'checkout'
+  | 'legal'
+  | 'notFound';
 
 export interface ResolvedSeo {
   kind: RouteKind;
@@ -31,6 +43,7 @@ export interface ResolvedSeo {
   ogType?: 'website' | 'product';
   includeInSitemap?: boolean;
   product?: Product;
+  readyMade?: ReadyMade;
 }
 
 interface StaticCopy {
@@ -78,6 +91,13 @@ const STATIC_ROUTES: Record<string, StaticCopy> = {
     title: 'Store — Websites, Stores, Web Apps & Care Plans — Riefter',
     description:
       'Fixed-scope builds with clear prices: Launch Site from $1,200, Storefront from $2,500, Web App MVP from $4,800, Mobile App from $6,500 and Care Plan from $150/mo.',
+    includeInSitemap: true,
+  },
+  '/ready-made': {
+    kind: 'readyMade',
+    title: 'Ready-Made Apps, Automation, Storefronts & Websites — Riefter',
+    description:
+      'Already-built products for sale now: booking and loyalty apps, lead and invoice automation, storefronts and industry websites for hotels, real estate and event planners. Customised and shipped in under 24 hours.',
     includeInSitemap: true,
   },
   '/process': {
@@ -153,6 +173,100 @@ const PRODUCT_SEO: Record<string, { title: string; description: string }> = {
   },
 };
 
+const READY_MADE_SEO: Record<string, { title: string; description: string }> = {
+  'hotel-website': {
+    title: 'Check-in — Hotel Website with Direct Booking — Riefter',
+    description:
+      'A ready-made hotel website with rooms, rates, galleries and direct booking requests. $1,900 one-time, customised and shipped in under 24 hours.',
+  },
+  'real-estate-website': {
+    title: 'Blue Door — Real Estate Listings Website — Riefter',
+    description:
+      'A ready-made real estate listings website with property search, viewing requests and neighbourhood pages. $2,300 one-time, shipped in under 24 hours.',
+  },
+  'event-planner-website': {
+    title: 'Confetti — Event Planner & Venue Website — Riefter',
+    description:
+      'A ready-made event planner website with portfolio galleries, package pricing and qualifying enquiries. $1,700 one-time, customised and shipped in under 24 hours.',
+  },
+  'restaurant-website': {
+    title: 'Table 12 — Restaurant Website with Menus & Reservations — Riefter',
+    description:
+      'A ready-made restaurant website with an editable menu, reservation requests and location details. $1,600 one-time, customised and shipped in under 24 hours.',
+  },
+  'clinic-website': {
+    title: 'Wellroom — Clinic & Wellness Website — Riefter',
+    description:
+      'A ready-made clinic website with services, practitioner profiles and appointment requests. $1,800 one-time, customised and shipped in under 24 hours.',
+  },
+  'fitness-website': {
+    title: 'Studio — Gym & Fitness Studio Website — Riefter',
+    description:
+      'A ready-made gym and studio website with timetables, trial bookings and membership tiers. $1,500 one-time, customised and shipped in under 24 hours.',
+  },
+  'boutique-storefront': {
+    title: 'Atelier — Boutique Fashion Storefront — Riefter',
+    description:
+      'A ready-made boutique storefront with collections, variants, cart and card checkout. $2,200 one-time, customised and shipped in under 24 hours.',
+  },
+  'food-storefront': {
+    title: 'Pantry — Food & Local Delivery Storefront — Riefter',
+    description:
+      'A ready-made food storefront with delivery slots, order minimums and card checkout. $2,600 one-time, customised and shipped in under 24 hours.',
+  },
+  'digital-storefront': {
+    title: 'Vault — Digital Products Storefront — Riefter',
+    description:
+      'A ready-made digital products storefront with instant delivery, licence options and card checkout. $1,800 one-time, shipped in under 24 hours.',
+  },
+  'booking-app': {
+    title: 'Slotwise — Booking App for Salons & Clinics — Riefter',
+    description:
+      'A ready-made booking app for salons, clinics and studios with services, staff and reminders. $2,400 one-time, customised and shipped in under 24 hours.',
+  },
+  'loyalty-app': {
+    title: 'Repeat — Loyalty & Rewards App — Riefter',
+    description:
+      'A ready-made loyalty app with points, rewards and push offers for cafés, restaurants and retail. $2,900 one-time, customised and shipped in under 24 hours.',
+  },
+  'field-app': {
+    title: 'Routebook — Field Service Job App — Riefter',
+    description:
+      'A ready-made field service app with jobs, schedules, photo proof and offline sync. $3,400 one-time, customised and shipped in under 24 hours.',
+  },
+  'lead-automation': {
+    title: 'Leadflow — Lead Capture & Follow-Up Automation — Riefter',
+    description:
+      'A ready-made lead automation that captures, scores and follows up every enquiry. $1,600 one-time, customised and shipped in under 24 hours.',
+  },
+  'invoice-automation': {
+    title: 'Paperless — Invoice & Reminder Automation — Riefter',
+    description:
+      'A ready-made invoice automation that sends invoices, chases payment and tracks what is paid. $1,900 one-time, customised and shipped in under 24 hours.',
+  },
+  'content-automation': {
+    title: 'Broadcast — Content Repurposing Automation — Riefter',
+    description:
+      'A ready-made content automation that turns one idea into a week of on-brand posts. $1,400 one-time, customised and shipped in under 24 hours.',
+  },
+};
+
+function clampDescription(value: string, max = 158): string {
+  if (value.length <= max) return value;
+  return `${value.slice(0, max - 1).trimEnd()}…`;
+}
+
+function readyMadeSeoCopy(item: ReadyMade): { title: string; description: string } {
+  const copy = READY_MADE_SEO[item.id];
+  if (copy) return copy;
+  return {
+    title: `${item.name} — ${item.categoryLabel} — Ready-Made — ${SITE_NAME}`,
+    description: clampDescription(
+      `${item.shortDescription} ${formatPrice(item.price)} one-time, customised and shipped in under 24 hours.`,
+    ),
+  };
+}
+
 function notFoundSeo(): ResolvedSeo {
   return {
     kind: 'notFound',
@@ -185,6 +299,24 @@ export function getRouteSeo(pathname: string): ResolvedSeo {
         ogType: 'product',
         includeInSitemap: true,
         product,
+      };
+    }
+    return notFoundSeo();
+  }
+
+  const readyMadeMatch = clean.match(/^\/ready-made\/([^/]+)$/);
+  if (readyMadeMatch) {
+    const readyMade = getReadyMade(readyMadeMatch[1]);
+    if (readyMade) {
+      const copy = readyMadeSeoCopy(readyMade);
+      return {
+        kind: 'readyMadeItem',
+        path: `/ready-made/${readyMade.id}`,
+        title: copy.title,
+        description: copy.description,
+        ogType: 'product',
+        includeInSitemap: true,
+        readyMade,
       };
     }
     return notFoundSeo();
@@ -280,6 +412,8 @@ const PAGE_TYPES: Record<RouteKind, string> = {
   home: 'WebPage',
   store: 'CollectionPage',
   product: 'ItemPage',
+  readyMade: 'CollectionPage',
+  readyMadeItem: 'ItemPage',
   process: 'WebPage',
   about: 'AboutPage',
   start: 'ContactPage',
@@ -374,6 +508,53 @@ function breadcrumbNode(product: Product, seo: ResolvedSeo): JsonLdNode {
   };
 }
 
+function readyMadeListElement(item: ReadyMade, index: number): JsonLdNode {
+  return {
+    '@type': 'ListItem',
+    position: index + 1,
+    url: absoluteUrl(`/ready-made/${item.id}`),
+    name: item.name,
+  };
+}
+
+function readyMadeNode(item: ReadyMade, seo: ResolvedSeo): JsonLdNode {
+  const site = getSiteUrl();
+  const url = absoluteUrl(seo.path);
+  return {
+    '@type': 'Product',
+    '@id': `${url}#product`,
+    name: item.name,
+    sku: item.code.replace(/[^\w-]+/g, '-'),
+    description: item.shortDescription,
+    category: item.categoryLabel,
+    brand: { '@id': `${site}/#organization` },
+    image: [`${site}${OG_IMAGE_PATH}`],
+    offers: {
+      '@type': 'Offer',
+      '@id': `${url}#offer`,
+      url,
+      price: item.price,
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@id': `${site}/#organization` },
+    },
+  };
+}
+
+function readyMadeBreadcrumbNode(item: ReadyMade, seo: ResolvedSeo): JsonLdNode {
+  const site = getSiteUrl();
+  const url = absoluteUrl(seo.path);
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ready-made', item: `${site}/ready-made` },
+      { '@type': 'ListItem', position: 2, name: item.name, item: url },
+    ],
+  };
+}
+
 export function buildJsonLd(seo: ResolvedSeo): JsonLdNode {
   const url = absoluteUrl(seo.path);
   const graph: JsonLdNode[] = [organizationNode(), websiteNode(), webPageNode(seo)];
@@ -393,6 +574,27 @@ export function buildJsonLd(seo: ResolvedSeo): JsonLdNode {
         },
         faqPageNode(url, 'faq', SITE_FAQS.slice(0, 5)),
       );
+      break;
+    case 'readyMade':
+      graph.push(
+        {
+          '@type': 'ItemList',
+          '@id': `${url}#ready-made`,
+          name: 'Riefter ready-made products',
+          numberOfItems: READY_MADE.length,
+          itemListElement: READY_MADE.map(readyMadeListElement),
+        },
+        faqPageNode(url, 'faq', READY_MADE_FAQ),
+      );
+      break;
+    case 'readyMadeItem':
+      if (seo.readyMade) {
+        graph.push(
+          readyMadeNode(seo.readyMade, seo),
+          readyMadeBreadcrumbNode(seo.readyMade, seo),
+          faqPageNode(url, 'faq', seo.readyMade.faqs),
+        );
+      }
       break;
     case 'process':
       graph.push(faqPageNode(url, 'faq', SITE_FAQS.slice(0, 5)));
@@ -508,6 +710,8 @@ export function getSitemapPaths(): string[] {
     '/',
     '/store',
     ...PRODUCTS.map((product) => `/store/${product.id}`),
+    '/ready-made',
+    ...READY_MADE.map((item) => `/ready-made/${item.id}`),
     '/process',
     '/about',
     '/start',

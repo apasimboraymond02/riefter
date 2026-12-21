@@ -33,6 +33,7 @@ export function Footer() {
             <div className="footer-col">
               <h3>Explore</h3>
               <Link to="/store">Store</Link>
+              <Link to="/ready-made">Ready-made builds</Link>
               <Link to="/process">How we work</Link>
               <Link to="/about">About Riefter</Link>
               <Link to="/start">Start a project</Link>

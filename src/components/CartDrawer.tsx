@@ -61,59 +61,59 @@ export function CartDrawer() {
         ) : (
           <>
             <div className="cart-lines">
-              {lines.map(({ product, quantity }) => (
-                <div className="cart-line" key={product.id}>
+              {lines.map(({ id, name, categoryLabel, timeline, price, priceSuffix, accent, href, quantity }) => (
+                <div className="cart-line" key={id}>
                   <Link
-                    to={`/store/${product.id}`}
-                    className={`cart-thumb accent-${product.accent}`}
+                    to={href}
+                    className={`cart-thumb accent-${accent}`}
                     onClick={closeCart}
-                    aria-label={`View ${product.name}`}
+                    aria-label={`View ${name}`}
                   >
-                    <ProductVisual id={product.id} />
+                    <ProductVisual id={id} />
                   </Link>
 
                   <div className="cart-line-main">
                     <div className="cart-line-top">
                       <div>
-                        <span className="cart-line-cat">{product.categoryLabel}</span>
+                        <span className="cart-line-cat">{categoryLabel}</span>
                         <h3>
-                          <Link to={`/store/${product.id}`} onClick={closeCart}>
-                            {product.name}
+                          <Link to={href} onClick={closeCart}>
+                            {name}
                           </Link>
                         </h3>
-                        <p>{product.timeline}</p>
+                        <p>{timeline}</p>
                       </div>
                       <button
                         type="button"
                         className="cart-remove"
-                        onClick={() => removeItem(product.id)}
-                        aria-label={`Remove ${product.name} from bag`}
+                        onClick={() => removeItem(id)}
+                        aria-label={`Remove ${name} from bag`}
                       >
                         <Trash2 size={15} strokeWidth={2} />
                       </button>
                     </div>
 
                     <div className="cart-line-bottom">
-                      <div className="qty-stepper" aria-label={`Quantity for ${product.name}`}>
+                      <div className="qty-stepper" aria-label={`Quantity for ${name}`}>
                         <button
                           type="button"
-                          onClick={() => setQuantity(product.id, quantity - 1)}
-                          aria-label={`Decrease ${product.name} quantity`}
+                          onClick={() => setQuantity(id, quantity - 1)}
+                          aria-label={`Decrease ${name} quantity`}
                         >
                           <Minus size={13} strokeWidth={2.2} />
                         </button>
                         <span aria-live="polite">{quantity}</span>
                         <button
                           type="button"
-                          onClick={() => setQuantity(product.id, quantity + 1)}
-                          aria-label={`Increase ${product.name} quantity`}
+                          onClick={() => setQuantity(id, quantity + 1)}
+                          aria-label={`Increase ${name} quantity`}
                         >
                           <Plus size={13} strokeWidth={2.2} />
                         </button>
                       </div>
                       <strong>
-                        {formatPrice(product.price * quantity)}
-                        {product.priceSuffix && <em>{product.priceSuffix}</em>}
+                        {formatPrice(price * quantity)}
+                        {priceSuffix && <em>{priceSuffix}</em>}
                       </strong>
                     </div>
                   </div>

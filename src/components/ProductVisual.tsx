@@ -1,12 +1,21 @@
+import { getReadyMade, type ReadyMadeCategoryId } from '../data/ready-made';
+
 interface ProductVisualProps {
   id: string;
   className?: string;
 }
 
+const READY_MADE_ART: Record<ReadyMadeCategoryId, string> = {
+  websites: 'launch-site',
+  storefronts: 'storefront',
+  apps: 'mobile-app',
+  automation: 'web-app',
+};
+
 const DISPLAY = 'var(--font-display)';
 const BODY = 'var(--font-body)';
 
-function LaunchSiteArt() {
+function LaunchSiteArt({ readyMade = false }: { readyMade?: boolean }) {
   return (
     <svg viewBox="0 0 520 320" role="presentation">
       <g transform="rotate(-2 260 160)">
@@ -77,7 +86,7 @@ function LaunchSiteArt() {
           <rect x="322" y="22" width="134" height="30" rx="15" fill="#13120F" />
           <circle cx="340" cy="37" r="4" fill="#D9FF4A" />
           <text x="352" y="40.5" fontFamily={BODY} fontSize="9.5" fontWeight="600" fill="#F7F4EE">
-            Live in 14 days
+            {readyMade ? 'Ships in 24h' : 'Live in 14 days'}
           </text>
         </g>
         <path d="M242 228l17 6-7 3-3 7z" fill="#13120F" stroke="#F7F4EE" strokeWidth="2" strokeLinejoin="round" />
@@ -570,7 +579,7 @@ function CarePlanArt() {
         <rect x="30" y="232" width="132" height="32" rx="16" fill="#2A2923" stroke="#FFFFFF" strokeOpacity="0.12" />
         <circle cx="48" cy="248" r="4" fill="#D9FF4A" />
         <text x="60" y="251.5" fontFamily={BODY} fontSize="8.2" fontWeight="600" fill="#F7F4EE">
-          Next report: 1 Dec
+          Next report: 09:00
         </text>
       </g>
     </svg>
@@ -578,13 +587,16 @@ function CarePlanArt() {
 }
 
 export function ProductVisual({ id, className = '' }: ProductVisualProps) {
+  const ready = getReadyMade(id);
+  const artId = ready ? READY_MADE_ART[ready.category] : id;
+
   return (
     <div className={`product-visual product-visual-${id} ${className}`.trim()} aria-hidden="true">
-      {id === 'launch-site' && <LaunchSiteArt />}
-      {id === 'storefront' && <StorefrontArt />}
-      {id === 'web-app' && <WebAppArt />}
-      {id === 'mobile-app' && <MobileAppArt />}
-      {id === 'care-plan' && <CarePlanArt />}
+      {artId === 'launch-site' && <LaunchSiteArt readyMade={Boolean(ready)} />}
+      {artId === 'storefront' && <StorefrontArt />}
+      {artId === 'web-app' && <WebAppArt />}
+      {artId === 'mobile-app' && <MobileAppArt />}
+      {artId === 'care-plan' && <CarePlanArt />}
     </div>
   );
 }

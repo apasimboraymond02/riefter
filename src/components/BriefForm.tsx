@@ -150,10 +150,10 @@ export function BriefForm({ kind, onOrderSuccess }: BriefFormProps) {
       message: fields.message.trim(),
       items:
         kind === 'order'
-          ? lines.map(({ product, quantity }) => ({
-              name: product.name,
+          ? lines.map(({ name, quantity, price, pricePrefix, priceSuffix }) => ({
+              name,
               quantity,
-              price: `${product.pricePrefix ? `${product.pricePrefix} ` : ''}${formatPrice(product.price)}${product.priceSuffix}`,
+              price: `${pricePrefix ? `${pricePrefix} ` : ''}${formatPrice(price)}${priceSuffix}`,
             }))
           : [],
       total:
