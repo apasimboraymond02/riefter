@@ -483,7 +483,9 @@ ol {
    Reveal animation
    -------------------------------------------------------------------------- */
 
-.reveal {
+/* Only hide reveal blocks when JavaScript is running. With JS disabled the
+   prerendered content stays fully visible. */
+.js .reveal {
   opacity: 0;
   transform: translateY(26px);
   transition:
@@ -492,7 +494,7 @@ ol {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -1053,7 +1055,7 @@ ol {
     transition-duration: 0.01ms !important;
   }
 
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
   }

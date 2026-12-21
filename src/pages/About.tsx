@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { getConfig } from '../lib/config';
-import { usePageMeta } from '../lib/seo';
 
 const PRINCIPLES = [
   {
@@ -36,12 +35,6 @@ const TOOLKIT_GROUPS = [
 
 export function About() {
   const config = getConfig();
-  usePageMeta({
-    title: 'About — A small software studio with big-studio standards',
-    description:
-      'Riefter is an independent software studio building websites, stores, web apps and mobile apps. Direct access to the builder, clear scope, sharp design and dependable engineering.',
-    path: '/about',
-  });
 
   return (
     <>

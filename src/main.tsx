@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 
 // Self-hosted fonts (bundled by Vite — no third-party font requests at runtime)
 import '@fontsource-variable/bricolage-grotesque';
@@ -18,8 +18,16 @@ import './styles/responsive.css';
 
 import { App } from './App';
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!;
+const isPrerendered = container.hasChildNodes();
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App hydrateCart={isPrerendered} />
+  </StrictMode>
 );
+
+if (isPrerendered) {
+  hydrateRoot(container, app);
+} else {
+  createRoot(container).render(app);
+}

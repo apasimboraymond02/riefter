@@ -1,14 +1,16 @@
 # Render Blueprint for Riefter — https://render.com/docs/blueprint-spec
 #
-# Static single-page storefront. When this repo is imported into Render,
-# Render reads this file to configure the site, build command and SPA routing.
+# Prerendered static storefront. `npm run build` renders every public route to
+# its own HTML file in dist/ (with route-specific title, description, canonical,
+# Open Graph tags and JSON-LD), plus 404.html, sitemap.xml and robots.txt.
 #
-# After the first deploy, if the live URL is not https://riefter.onrender.com,
-# update the URL in:
-#   - render.yaml (VITE_SITE_URL below)
-#   - index.html (canonical + JSON-LD url)
-#   - public/robots.txt
-#   - public/sitemap.xml
+# Render resolves directory indexes automatically, so /store is served from
+# dist/store/index.html and /store/launch-site from dist/store/launch-site/index.html.
+# Unknown paths get a real 404 (no catch-all SPA rewrite).
+#
+# Site URL: VITE_SITE_URL is read at build time by src/lib/seo.ts to generate
+# canonical/OG URLs, JSON-LD, sitemap.xml and robots.txt. If the live URL
+# changes, update it here (and the fallback in src/lib/seo.ts).
 
 services:
   - type: web
@@ -38,7 +40,12 @@ services:
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
     routes:
-      # Serve index.html for every client-side route (React Router deep links).
+      # Only the noindex checkout shell is client-rendered. Every other public
+      # route is a real prerendered file, so there is no catch-all rewrite and
+      # unknown URLs correctly return 404.
       - type: rewrite
-        source: /*
-        destination: /index.html
+        source: /checkout
+        destination: /checkout.html
+      - type: rewrite
+        source: /checkout/
+        destination: /checkout.html

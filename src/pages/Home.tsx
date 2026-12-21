@@ -8,7 +8,6 @@ import { CUSTOM_BUILDS, PROCESS_STEPS, SITE_FAQS } from '../data/content';
 import { PRODUCTS } from '../data/products';
 import { useCart } from '../lib/cart';
 import { getConfig } from '../lib/config';
-import { usePageMeta } from '../lib/seo';
 
 const TICKER_ITEMS = [
   'Websites',
@@ -26,7 +25,6 @@ const TOOLKIT = ['React', 'TypeScript', 'Next.js', 'Node.js', 'Postgres', 'Strip
 export function Home() {
   const { addItem } = useCart();
   const config = getConfig();
-  usePageMeta({ path: '/' });
 
   const featured = PRODUCTS.filter((product) => product.featured);
 

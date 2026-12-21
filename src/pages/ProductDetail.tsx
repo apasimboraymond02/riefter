@@ -17,7 +17,6 @@ import { Reveal } from '../components/Reveal';
 import { PROCESS_STEPS } from '../data/content';
 import { PRODUCTS, formatPrice, getProduct } from '../data/products';
 import { useCart } from '../lib/cart';
-import { usePageMeta } from '../lib/seo';
 import { NotFound } from './NotFound';
 
 export function ProductDetail() {
@@ -25,15 +24,6 @@ export function ProductDetail() {
   const navigate = useNavigate();
   const { addItem, closeCart } = useCart();
   const product = getProduct(id);
-
-  usePageMeta({
-    title: product ? `${product.name} — ${product.tagline}` : 'Build not found',
-    description: product
-      ? `${product.shortDescription} ${product.pricePrefix ? `${product.pricePrefix} ` : ''}${formatPrice(product.price)}${product.priceSuffix}. ${product.timeline} launch window.`
-      : undefined,
-    path: `/store/${id ?? ''}`,
-    noIndex: !product,
-  });
 
   if (!product) return <NotFound />;
 

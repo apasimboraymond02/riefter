@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://riefter.onrender.com/sitemap.xml

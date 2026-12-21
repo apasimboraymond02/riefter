@@ -3,7 +3,6 @@ import { ArrowRight, ArrowUpRight, Clock, MessageSquare, ShieldCheck } from 'luc
 import { BriefForm } from '../components/BriefForm';
 import { Reveal } from '../components/Reveal';
 import { getConfig } from '../lib/config';
-import { usePageMeta } from '../lib/seo';
 
 const NEXT_STEPS = [
   {
@@ -25,12 +24,6 @@ const NEXT_STEPS = [
 
 export function Start() {
   const config = getConfig();
-  usePageMeta({
-    title: 'Start a project — Tell us what you’re building',
-    description:
-      'Have a custom website, app or software idea? Send Riefter a short brief and get a reply within one business day with next steps and a fixed quote.',
-    path: '/start',
-  });
 
   return (
     <>

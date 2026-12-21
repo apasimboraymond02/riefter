@@ -3,6 +3,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ScrollManager } from './components/ScrollManager';
+import { SeoManager } from './components/SeoManager';
 import { CartProvider, useCartState } from './lib/cart';
 import { About } from './pages/About';
 import { Checkout } from './pages/Checkout';
@@ -14,11 +15,12 @@ import { ProductDetail } from './pages/ProductDetail';
 import { Start } from './pages/Start';
 import { Store } from './pages/Store';
 
-function AppShell() {
-  const cart = useCartState();
+export function AppShell({ hydrateCart = true }: { hydrateCart?: boolean }) {
+  const cart = useCartState(hydrateCart);
 
   return (
     <CartProvider value={cart}>
+      <SeoManager />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -44,10 +46,10 @@ function AppShell() {
   );
 }
 
-export function App() {
+export function App({ hydrateCart = true }: { hydrateCart?: boolean }) {
   return (
     <BrowserRouter>
-      <AppShell />
+      <AppShell hydrateCart={hydrateCart} />
     </BrowserRouter>
   );
 }

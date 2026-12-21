@@ -3,7 +3,6 @@ import { ArrowRight, ArrowUpRight, Check, HeartHandshake, MessageCircle, ShieldC
 import { Accordion } from '../components/Accordion';
 import { Reveal } from '../components/Reveal';
 import { PROCESS_STEPS, SITE_FAQS } from '../data/content';
-import { usePageMeta } from '../lib/seo';
 
 const NEED_FROM_YOU = [
   {
@@ -38,13 +37,6 @@ const CALM_RULES = [
 const PROCESS_FAQS = SITE_FAQS.slice(0, 5);
 
 export function Process() {
-  usePageMeta({
-    title: 'How we work — From first call to launch day',
-    description:
-      'A calm, clear process: scope, design, build and launch. Weekly demos, fixed scope and no surprise invoices — see exactly how Riefter runs a project.',
-    path: '/process',
-  });
-
   return (
     <>
       <section className="page-hero process-hero">

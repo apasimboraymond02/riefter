@@ -29,7 +29,14 @@ const fallback: RiefterConfig = {
 };
 
 export function getConfig(): RiefterConfig {
-  const runtime = typeof window !== 'undefined' ? window.RIEFTER_CONFIG : undefined;
+  // The prerender script loads public/config.js and exposes the same values on
+  // globalThis so server-rendered HTML matches the browser after hydration.
+  const buildTime = (
+    globalThis as {
+      __RIEFTER_CONFIG__?: Partial<RiefterConfig> & { socials?: Partial<RiefterConfig['socials']> };
+    }
+  ).__RIEFTER_CONFIG__;
+  const runtime = typeof window !== 'undefined' ? window.RIEFTER_CONFIG : buildTime;
 
   return {
     orderEmail: runtime?.orderEmail?.trim() || fallback.orderEmail,

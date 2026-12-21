@@ -7,7 +7,6 @@ import { Reveal } from '../components/Reveal';
 import { CATEGORIES, PRODUCTS, formatPrice, type CategoryId } from '../data/products';
 import { EVERY_BUILD_INCLUDES, SITE_FAQS } from '../data/content';
 import { useCart } from '../lib/cart';
-import { usePageMeta } from '../lib/seo';
 
 type FilterId = 'all' | CategoryId;
 
@@ -31,12 +30,6 @@ const STORE_FAQS = SITE_FAQS.slice(0, 5);
 export function Store() {
   const { addItem } = useCart();
   const [filter, setFilter] = useState<FilterId>('all');
-  usePageMeta({
-    title: 'Store — Websites, stores, apps & care plans',
-    description:
-      'Browse Riefter’s fixed-scope builds: Launch Site from $1,200, Storefront from $2,500, Web App MVP from $4,800, Mobile App from $6,500 and Care Plan from $150/mo.',
-    path: '/store',
-  });
 
   const filtered = useMemo(
     () => (filter === 'all' ? PRODUCTS : PRODUCTS.filter((product) => product.category === filter)),

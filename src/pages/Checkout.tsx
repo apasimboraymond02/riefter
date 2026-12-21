@@ -6,7 +6,6 @@ import { ProductVisual } from '../components/ProductVisual';
 import { formatPrice } from '../data/products';
 import { useCart } from '../lib/cart';
 import { getConfig } from '../lib/config';
-import { usePageMeta } from '../lib/seo';
 
 const NEXT_STEPS = [
   'Send this brief — no payment today',
@@ -19,13 +18,6 @@ export function Checkout() {
   const { lines, count, oneTimeTotal, monthlyTotal, clearCart } = useCart();
   const [orderSent, setOrderSent] = useState<string | null>(null);
   const config = getConfig();
-
-  usePageMeta({
-    title: 'Checkout — Send your build brief',
-    description: 'Tell us about your project and we’ll confirm scope, price and your start date.',
-    path: '/checkout',
-    noIndex: true,
-  });
 
   const handleOrderSuccess = (email: string) => {
     setOrderSent(email);

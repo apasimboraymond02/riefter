@@ -62,17 +62,29 @@ function readStoredCart(): StoredCartItem[] {
   }
 }
 
-export function useCartState(): CartContextValue {
-  const [stored, setStored] = useState<StoredCartItem[]>(readStoredCart);
+export function useCartState(hydrate = true): CartContextValue {
+  // Prerendered pages must render the same empty bag on the server and during
+  // hydration, then load the visitor's stored bag in an effect. Pages that are
+  // mounted client-side only (the checkout shell, local dev) can read storage
+  // immediately without a flash of empty content.
+  const [stored, setStored] = useState<StoredCartItem[]>(() => (hydrate ? [] : readStoredCart()));
+  const [ready, setReady] = useState(!hydrate);
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
+    if (!hydrate) return;
+    setStored(readStoredCart());
+    setReady(true);
+  }, [hydrate]);
+
+  useEffect(() => {
+    if (!ready) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
     } catch {
       // Storage can be unavailable in private mode. The bag still works for this visit.
     }
-  }, [stored]);
+  }, [ready, stored]);
 
   const lines = useMemo<CartLine[]>(
     () =>

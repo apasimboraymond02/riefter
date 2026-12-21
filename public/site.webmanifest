@@ -1,0 +1,30 @@
+{
+  "name": "Riefter — Websites, Stores, Web Apps & Mobile Apps",
+  "short_name": "Riefter",
+  "description": "Independent software studio building sharp websites, online stores, web apps and mobile apps — fixed scope, clear pricing and launches that hold.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F3EFE6",
+  "theme_color": "#F3EFE6",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

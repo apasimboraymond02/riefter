@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { getConfig } from '../lib/config';
-import { usePageMeta } from '../lib/seo';
 
 interface LegalSection {
   title: string;
@@ -9,7 +8,8 @@ interface LegalSection {
   bullets?: string[];
 }
 
-const LAST_UPDATED = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+// Keep this a static value so the prerendered HTML and the hydrated page match.
+const LAST_UPDATED = 'December 2026';
 
 const PRIVACY_SECTIONS: LegalSection[] = [
   {
@@ -151,14 +151,6 @@ export function Legal({ kind }: LegalProps) {
   const config = getConfig();
   const isPrivacy = kind === 'privacy';
   const sections = isPrivacy ? PRIVACY_SECTIONS : TERMS_SECTIONS;
-
-  usePageMeta({
-    title: isPrivacy ? 'Privacy Policy' : 'Terms of Use',
-    description: isPrivacy
-      ? 'How Riefter collects, uses and protects personal information when you visit the site or send a project brief.'
-      : 'The terms that apply when you use the Riefter website and work with Riefter on a project.',
-    path: isPrivacy ? '/privacy' : '/terms',
-  });
 
   return (
     <>

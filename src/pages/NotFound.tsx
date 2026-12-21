@@ -1,14 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { usePageMeta } from '../lib/seo';
 
 export function NotFound() {
-  usePageMeta({
-    title: 'Page not found',
-    description: 'This page took a wrong turn. Head back to the Riefter store.',
-    noIndex: true,
-  });
-
   return (
     <section className="not-found">
       <div className="container not-found-inner">
